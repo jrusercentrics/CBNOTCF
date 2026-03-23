@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cookiebot Non-TCF Test Page</title>
+  <meta name="description" content="Minimal test page with Cookiebot default mode.">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #18212f;
+      --muted: #5d6b82;
+      --accent: #2457ff;
+      --border: #dbe3ef;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, #eef3ff 0%, var(--bg) 30%, var(--bg) 100%);
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      line-height: 1.05;
+    }
+    p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .pill {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #e8eeff;
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    code {
+      background: #f1f5fb;
+      border-radius: 6px;
+      padding: 2px 6px;
+    }
+  </style>
+
+  <!-- Cookiebot CMP without TCF -->
+  <script
+    id="Cookiebot"
+    src="https://consent.cookiebot.com/uc.js"
+    data-cbid="e2769309-3672-42d4-bc3f-d56333e6a880"
+    data-blockingmode="manual"
+    type="text/javascript"
+    defer
+  ></script>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <span class="pill">Non-TCF page</span>
+      <h1>Cookiebot test page without TCF</h1>
+      <p>
+        This page is intentionally minimal so you can compare the overhead of the
+        default Cookiebot implementation against the TCF-enabled version.
+      </p>
+      <p>
+        Use this page for first-visit / incognito testing so there is no pre-existing consent state.
+      </p>
+    </section>
+
+    <section class="grid" aria-label="Comparison notes">
+      <article class="card">
+        <h2>Goal</h2>
+        <p>Keep both pages functionally identical apart from the Cookiebot framework attribute.</p>
+      </article>
+      <article class="card">
+        <h2>CBID</h2>
+        <p><code>e2769309-3672-42d4-bc3f-d56333e6a880</code></p>
+      </article>
+      <article class="card">
+        <h2>Scenario</h2>
+        <p>Best used in a clean browser context that simulates a first-time visit.</p>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
